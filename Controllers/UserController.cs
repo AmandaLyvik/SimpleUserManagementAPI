@@ -34,8 +34,11 @@ namespace UserManagementAPI.Controllers
 
         // POST: api/users
         [HttpPost]
-        public ActionResult<User> CreateUser(User newUser)
+        public ActionResult<User> CreateUser([FromBody] User newUser)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
             newUser.Id = _nextId++;
             _users[newUser.Id] = newUser;
             return CreatedAtAction(nameof(GetUserById), new { id = newUser.Id }, newUser);
@@ -43,8 +46,11 @@ namespace UserManagementAPI.Controllers
 
         // PUT: api/users/{id}
         [HttpPut("{id}")]
-        public IActionResult UpdateUser(int id, User updatedUser)
+        public IActionResult UpdateUser(int id, [FromBody] User updatedUser)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
             if (!_users.ContainsKey(id))
                 return NotFound();
 
