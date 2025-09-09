@@ -20,10 +20,13 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+// Middlewares 
+app.UseMiddleware<UserManagementAPI.Middlewares.ErrorHandlingMiddleware>();
+app.UseMiddleware<UserManagementAPI.Middlewares.AuthenticationMiddleware>();
+app.UseMiddleware<UserManagementAPI.Middlewares.RequestResponseLoggingMiddleware>();
+
 app.UseHttpsRedirection();
-
 app.UseAuthorization();
-
 app.MapControllers();
 
 app.Run();

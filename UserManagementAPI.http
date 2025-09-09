@@ -1,5 +1,9 @@
-### get all users
+### get all users (unauthorized)
 GET  http://localhost:5105/api/users
+
+### get all users (authorized)
+GET  http://localhost:5105/api/users
+Authorization: Bearer secret-token-123
 
 
 ### get user by id (valid)
@@ -82,3 +86,7 @@ DELETE  http://localhost:5105/api/users/1
 
 ### delete user by id (non-existent)
 DELETE  http://localhost:5105/api/users/9999
+
+### test error handeling
+GET  http://localhost:5105/api/users/throw
+Authorization: Bearer secret-token-123

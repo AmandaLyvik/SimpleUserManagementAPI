@@ -24,32 +24,46 @@ namespace UserManagementAPI.Controllers
             return Ok(users);
         }
 
+        // the try-catch block is not needed anymore since errorhandeling middlware was added
         // GET: api/users/{id}
+        //[HttpGet("{id}")]
+        //public ActionResult<User> GetUserById(int id)
+        //{
+        //    try
+        //    {
+        //        if (!_users.TryGetValue(id, out var user))
+        //        {
+        //            return NotFound(new
+        //            {
+        //                Message = $"User with ID {id} was not found.",
+        //                Timestamp = DateTime.UtcNow
+        //            });
+        //        }
+        //        return Ok(user);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return StatusCode(500, new
+        //        {
+        //            Message = "An unexpected error occurred while retrieving the user.",
+        //            Details = ex.Message,
+        //            Timestamp = DateTime.UtcNow
+        //        });
+        //    }
+        //}
         [HttpGet("{id}")]
         public ActionResult<User> GetUserById(int id)
         {
-            try
+            if (!_users.TryGetValue(id, out var user))
             {
-                if (!_users.TryGetValue(id, out var user))
+                return NotFound(new
                 {
-                    return NotFound(new
-                    {
-                        Message = $"User with ID {id} was not found.",
-                        Timestamp = DateTime.UtcNow
-                    });
-                }
-
-                return Ok(user);
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, new
-                {
-                    Message = "An unexpected error occurred while retrieving the user.",
-                    Details = ex.Message,
+                    Message = $"User with ID {id} was not found.",
                     Timestamp = DateTime.UtcNow
                 });
             }
+
+            return Ok(user);
         }
 
         // POST: api/users
@@ -87,6 +101,12 @@ namespace UserManagementAPI.Controllers
                 return NotFound();
 
             return NoContent();
+        }
+        
+        [HttpGet("throw")]
+        public IActionResult CrashTest()
+        {
+            throw new InvalidOperationException("Simulated failure");
         }
     }
 }
