@@ -1,0 +1,39 @@
+## Ignore build results
+bin/
+obj/
+out/
+
+## Ignore user-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Ignore Visual Studio Code settings
+.vscode/
+
+## Ignore Rider settings
+.idea/
+
+## Ignore NuGet packages
+*.nupkg
+*.snupkg
+packages/
+*.nuspec
+
+## Ignore logs and database files
+*.log
+*.db
+*.sqlite
+
+## Ignore publish output
+publish/
+*.Publish.xml
+
+## Ignore temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+
+##
