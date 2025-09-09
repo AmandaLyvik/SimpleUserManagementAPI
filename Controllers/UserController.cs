@@ -17,19 +17,39 @@ namespace UserManagementAPI.Controllers
 
         // GET: api/users
         [HttpGet]
-        public ActionResult<IEnumerable<User>> GetAllUsers()
+        public ActionResult<IEnumerable<User>> GetUsers([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
         {
-            return Ok(_users.Values);
+            var users = _users.Values.Skip((page - 1) * pageSize).Take(pageSize);
+
+            return Ok(users);
         }
 
         // GET: api/users/{id}
         [HttpGet("{id}")]
         public ActionResult<User> GetUserById(int id)
         {
-            if (!_users.TryGetValue(id, out var user))
-                return NotFound();
+            try
+            {
+                if (!_users.TryGetValue(id, out var user))
+                {
+                    return NotFound(new
+                    {
+                        Message = $"User with ID {id} was not found.",
+                        Timestamp = DateTime.UtcNow
+                    });
+                }
 
-            return Ok(user);
+                return Ok(user);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new
+                {
+                    Message = "An unexpected error occurred while retrieving the user.",
+                    Details = ex.Message,
+                    Timestamp = DateTime.UtcNow
+                });
+            }
         }
 
         // POST: api/users
