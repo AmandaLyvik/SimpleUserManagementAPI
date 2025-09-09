@@ -1,0 +1,66 @@
+using Microsoft.AspNetCore.Mvc;
+using UserManagementAPI.Models;
+
+namespace UserManagementAPI.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class UsersController : ControllerBase
+    {
+        private static Dictionary<int, User> _users = new()
+        {
+            { 1, new User { Id = 1, FirstName = "Alice", LastName = "Johansson", Email = "alice.j@techhive.com", Department = "HR" } },
+            { 2, new User { Id = 2, FirstName = "Björn", LastName = "Lindberg", Email = "bjorn.l@techhive.com", Department = "IT" } }
+        };
+
+        private static int _nextId = 3;
+
+        // GET: api/users
+        [HttpGet]
+        public ActionResult<IEnumerable<User>> GetAllUsers()
+        {
+            return Ok(_users.Values);
+        }
+
+        // GET: api/users/{id}
+        [HttpGet("{id}")]
+        public ActionResult<User> GetUserById(int id)
+        {
+            if (!_users.TryGetValue(id, out var user))
+                return NotFound();
+
+            return Ok(user);
+        }
+
+        // POST: api/users
+        [HttpPost]
+        public ActionResult<User> CreateUser(User newUser)
+        {
+            newUser.Id = _nextId++;
+            _users[newUser.Id] = newUser;
+            return CreatedAtAction(nameof(GetUserById), new { id = newUser.Id }, newUser);
+        }
+
+        // PUT: api/users/{id}
+        [HttpPut("{id}")]
+        public IActionResult UpdateUser(int id, User updatedUser)
+        {
+            if (!_users.ContainsKey(id))
+                return NotFound();
+
+            updatedUser.Id = id;
+            _users[id] = updatedUser;
+            return NoContent();
+        }
+
+        // DELETE: api/users/{id}
+        [HttpDelete("{id}")]
+        public IActionResult DeleteUser(int id)
+        {
+            if (!_users.Remove(id))
+                return NotFound();
+
+            return NoContent();
+        }
+    }
+}
